@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گیم لند - بازی‌های آنلاین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .game-card {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+            to { box-shadow: 0 0 30px rgba(255, 255, 255, 0.6); }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Header -->
+    <header class="glass fixed w-full top-0 z-50 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="text-3xl">🎮</div>
+                <h1 class="text-2xl font-bold text-white">گیم لند</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="#home" class="text-white hover:text-yellow-300 transition-colors">خانه</a>
+                <a href="#games" class="text-white hover:text-yellow-300 transition-colors">بازی‌ها</a>
+                <a href="#tournaments" class="text-white hover:text-yellow-300 transition-colors">مسابقات</a>
+                <a href="#leaderboard" class="text-white hover:text-yellow-300 transition-colors">رتبه‌بندی</a>
+            </nav>
+            <button class="glass px-6 py-2 rounded-full text-white hover:bg-white hover:bg-opacity-20 transition-all">
+                ورود / ثبت نام
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4">
+        <div class="container mx-auto text-center">
+            <div class="floating mb-8">
+                <div class="text-8xl mb-4">🎯</div>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold text-white mb-6">
+                دنیای بازی‌های آنلاین
+            </h2>
+            <p class="text-xl text-white text-opacity-90 mb-8 max-w-2xl mx-auto">
+                بهترین بازی‌های آنلاین را تجربه کنید و با دوستان خود رقابت کنید
+            </p>
+            <button class="glass pulse-glow px-8 py-4 rounded-full text-white text-lg font-semibold hover:bg-white hover:bg-opacity-20 transition-all">
+                شروع بازی 🚀
+            </button>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold text-white text-center mb-16">بازی‌های محبوب</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Game Card 1 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🎲</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">تاس شانس</h4>
+                    <p class="text-white text-opacity-80 mb-6">بازی کلاسیک تاس با امکانات جدید</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+
+                <!-- Game Card 2 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🃏</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">کارت بازی</h4>
+                    <p class="text-white text-opacity-80 mb-6">مجموعه‌ای از بهترین کارت بازی‌ها</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+
+                <!-- Game Card 3 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🧩</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">پازل هوشمند</h4>
+                    <p class="text-white text-opacity-80 mb-6">چالش‌های فکری و پازل‌های جذاب</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+
+                <!-- Game Card 4 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">مسابقه سرعت</h4>
+                    <p class="text-white text-opacity-80 mb-6">تست سرعت و دقت شما</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+
+                <!-- Game Card 5 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🎯</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">هدف گیری</h4>
+                    <p class="text-white text-opacity-80 mb-6">بازی مهارت و دقت</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+
+                <!-- Game Card 6 -->
+                <div class="glass game-card rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🎪</div>
+                    <h4 class="text-2xl font-bold text-white mb-3">بازی گروهی</h4>
+                    <p class="text-white text-opacity-80 mb-6">با دوستان خود بازی کنید</p>
+                    <button class="glass-dark w-full py-3 rounded-xl text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                        بازی کن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tournaments Section -->
+    <section id="tournaments" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold text-white text-center mb-16">مسابقات فعال</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-2xl font-bold text-white">مسابقه هفتگی</h4>
+                        <span class="glass-dark px-4 py-2 rounded-full text-white text-sm">فعال</span>
+                    </div>
+                    <p class="text-white text-opacity-80 mb-6">جایزه: 1,000,000 تومان</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white">شرکت کنندگان: 1,247</span>
+                        <button class="glass-dark px-6 py-2 rounded-full text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                            شرکت
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-2xl font-bold text-white">چالش ماهانه</h4>
+                        <span class="glass-dark px-4 py-2 rounded-full text-white text-sm">به زودی</span>
+                    </div>
+                    <p class="text-white text-opacity-80 mb-6">جایزه: 5,000,000 تومان</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-white">ثبت نام: 3 روز دیگر</span>
+                        <button class="glass-dark px-6 py-2 rounded-full text-white hover:bg-white hover:bg-opacity-10 transition-all">
+                            اطلاع رسانی
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section id="leaderboard" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h3 class="text-4xl font-bold text-white text-center mb-16">برترین بازیکنان</h3>
+            <div class="glass rounded-2xl p-8 max-w-2xl mx-auto">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 glass-dark rounded-xl">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="text-2xl">🥇</span>
+                            <span class="text-white font-semibold">علی محمدی</span>
+                        </div>
+                        <span class="text-yellow-400 font-bold">15,420 امتیاز</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 glass-dark rounded-xl">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="text-2xl">🥈</span>
+                            <span class="text-white font-semibold">سارا احمدی</span>
+                        </div>
+                        <span class="text-gray-300 font-bold">12,890 امتیاز</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 glass-dark rounded-xl">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <span class="text-2xl">🥉</span>
+                            <span class="text-white font-semibold">محمد رضایی</span>
+                        </div>
+                        <span class="text-orange-400 font-bold">11,250 امتیاز</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass py-12 px-4 mt-20">
+        <div class="container mx-auto text-center">
+            <div class="flex justify-center items-center space-x-4 space-x-reverse mb-6">
+                <div class="text-3xl">🎮</div>
+                <h5 class="text-2xl font-bold text-white">گیم لند</h5>
+            </div>
+            <p class="text-white text-opacity-80 mb-6">بهترین پلتفرم بازی‌های آنلاین ایران</p>
+            <div class="flex justify-center space-x-6 space-x-reverse">
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">درباره ما</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">تماس با ما</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">قوانین</a>
+                <a href="#" class="text-white hover:text-yellow-300 transition-colors">حریم خصوصی</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Game buttons functionality
+        document.querySelectorAll('.game-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const gameTitle = this.closest('.game-card').querySelector('h4').textContent;
+                alert(`شروع بازی: ${gameTitle}\n\nاین یک نمونه است. در نسخه واقعی، بازی اجرا خواهد شد.`);
+            });
+        });
+
+        // Tournament participation
+        document.querySelectorAll('#tournaments button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent.includes('شرکت')) {
+                    alert('شما با موفقیت در مسابقه ثبت نام شدید!');
+                    this.textContent = 'ثبت نام شده';
+                    this.classList.add('opacity-50');
+                } else if (this.textContent.includes('اطلاع رسانی')) {
+                    alert('شما برای اطلاع رسانی ثبت نام شدید!');
+                    this.textContent = 'ثبت نام شده';
+                    this.classList.add('opacity-50');
+                }
+            });
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.1)';
+            }
+        });
+
+        // Login/Register button
+        document.querySelector('header button').addEventListener('click', function() {
+            alert('صفحه ورود/ثبت نام در حال توسعه است!');
+        });
+
+        // Start game button
+        document.querySelector('#home button').addEventListener('click', function() {
+            document.querySelector('#games').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d2a1f3b2cffe23',t:'MTc1NzU0NjE4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
